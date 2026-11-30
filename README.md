@@ -3,8 +3,8 @@
 Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 
 ## Autors un variants
-- **Autors: Raivo Somka 11.B** TODO (ieraksti savu vārdu, uzvārdu un klasi)
-- **Izvēlētais variants: B - tkinter** TODO (A - rich / B - tkinter)
+- **Autors: Raivo Somka 11.B** 
+- **Izvēlētais variants: B - tkinter** TODO 
 
 ## Plānotie uzlabojumi
 - TODO: pievieno savas 2–3 plānotās funkcijas.
