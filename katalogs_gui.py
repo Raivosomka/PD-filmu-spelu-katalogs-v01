@@ -22,7 +22,7 @@ def pievienot_ierakstu():
     s = ievade_statuss.get()
 
     katalogs.append({
-        "nosaukums": n,
+        "nosaukums": n, 
         "tips": t,
         "zanrs": z,
         "vertejums": v,
@@ -38,34 +38,34 @@ def pievienot_ierakstu():
 
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v0.1")
-logs.geometry("450x500")
+logs.geometry("500x800")
 
-tk.Label(logs, text="Mans katalogs").pack()
+tk.Label(logs, text="Mans katalogs").grid(row=1, column=1)
 
 saraksta_logs = tk.Listbox(logs, width=55, height=10)
-saraksta_logs.pack(pady=5)
+saraksta_logs.grid(row=1, column=1)
 
-tk.Label(logs, text="Nosaukums:").pack()
+tk.Label(logs, text="Nosaukums:").grid(row=2, column=0)
 ievade_nosaukums = tk.Entry(logs)
-ievade_nosaukums.pack()
+ievade_nosaukums.grid(row=2, column=1)
 
-tk.Label(logs, text="Tips (Filma/Spēle):").pack()
+tk.Label(logs, text="Tips (Filma/Spēle):").grid(row=3, column=0)
 ievade_tips = tk.Entry(logs)
-ievade_tips.pack()
+ievade_tips.grid(row=3, column=1)
 
-tk.Label(logs, text="Žanrs:").pack()
+tk.Label(logs, text="Žanrs:").grid(row=4, column=0)
 ievade_zanrs = tk.Entry(logs)
-ievade_zanrs.pack()
+ievade_zanrs.grid(row=4, column=1)
 
-tk.Label(logs, text="Vērtējums (0-10):").pack()
+tk.Label(logs, text="Vērtējums (0-10):").grid(row=5, column=0)
 ievade_vertejums = tk.Entry(logs)
-ievade_vertejums.pack()
+ievade_vertejums.grid(row=5, column=1)
 
-tk.Label(logs, text="Statuss (Pabeigts/Plānots):").pack()
+tk.Label(logs, text="Statuss (Pabeigts/Plānots):").grid(row=6, column=0)
 ievade_statuss = tk.Entry(logs)
-ievade_statuss.pack()
+ievade_statuss.grid(row=6, column=1)
 
-tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).pack(pady=10)
+tk.Button(logs, text="Pievienot", command=pievienot_ierakstu).grid(row=7, column=0)
 
 atjaunot_sarakstu()
 logs.mainloop()
