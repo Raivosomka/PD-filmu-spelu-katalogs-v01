@@ -1,9 +1,4 @@
-# ==============================================================================
-# TKINTER ŠPIKERIS — INTERAKTĪVS PARAUGS (bez klasēm / class)
-# ==============================================================================
-# Palaid šo failu VS Code, lai redzētu, kā katrs elements darbojas dzīvē!
-# Vari droši skatīties kodu un izmantot atsevišķus fragmentus savā katalogs_gui.py.
-# ==============================================================================
+
 
 import tkinter as tk
 from tkinter import messagebox, ttk  # messagebox -> paziņojumi, ttk -> modernāki elementi
