@@ -1,29 +1,28 @@
-
-
+import random
 import tkinter as tk
-from tkinter import messagebox, ttk  # messagebox -> paziņojumi, ttk -> modernāki elementi
+from tkinter import messagebox, ttk  # importē messagebox
 
 # --- 1. SĀKOTNĒJIE TESTA DATI ---
 piemera_dati = [
-    {"nosaukums": "Interstellar", "tips": "Filma", "statuss": "Pabeigts", "vertejums": 10},
-    {"nosaukums": "Hollow Knight", "tips": "Spēle", "statuss": "Plānots", "vertejums": 9},
-    {"nosaukums": "Dune: Part Two", "tips": "Filma", "statuss": "Plānots", "vertejums": 8},
-]
+    {"nosaukums": "Interstellar", "tips": "Filma", "statuss": "Pabeigts", "vertejums": 10, "cena": 5.99},
+    {"nosaukums": "Hollow Knight", "tips": "Spēle", "statuss": "Plānots", "vertejums": 9, "cena": 14.99},
+    {"nosaukums": "Dune: Part Two", "tips": "Filma", "statuss": "Plānots", "vertejums": 8, "cena": 7.50},
+] # izveido sarakstu
 
 
 # --- 2. FUNKCIJAS (vienmēr definējam pirms pogu izveides!) ---
 
 def atjaunot_sarakstu():
     """Notīra Listbox un ielādē aktuālos datus (ņemot vērā Checkbutton filtru)."""
-    saraksta_logs.delete(0, tk.END)  # Izdzēš visu no 0. rindas līdz beigām
+    saraksta_logs.delete(0, tk.END)  #Izdzēš visu esošo saturu no saraksta loga, sākot no 0. līdz pašām beigām 
     tikai_planoti = filtra_var.get()  # Nolasa Checkbutton vērtību (True vai False)
 
-    for nr, ieraksts in enumerate(piemera_dati, start=1):
-        if tikai_planoti and ieraksts["statuss"] != "Plānots":
+    for nr, ieraksts in enumerate(piemera_dati, start=1): #Iziet cauri visiem datiem sarakstā piemera_dati, vienlaikus skaitot kārtas numuru nr, sākot no 1
+        if tikai_planoti and ieraksts["statuss"] != "Plānots": #pārbauda vai statuss ir plānots
             continue  # Izlaižam, ja ieslēgts filtrs un statuss nav "Plānots"
 
-        rinda = f"{nr}. {ieraksts['nosaukums']} ({ieraksts['tips']}) — [{ieraksts['statuss']}] | {ieraksts['vertejums']}/10"
-        saraksta_logs.insert(tk.END, rinda)
+        rinda = f"{nr}. {ieraksts['nosaukums']} ({ieraksts['tips']}) — [{ieraksts['statuss']}] | {ieraksts['vertejums']}/10 | {ieraksts['cena']}€" # Ar f-string palīdzību saliek teksta rindu.
+        saraksta_logs.insert(tk.END, rinda) #Ievieto sagatavoto teksta rindu Listbox saraksta beigās.
 
 
 def pievienot_ierakstu():
@@ -52,7 +51,8 @@ def pievienot_ierakstu():
         "nosaukums": nosaukums,
         "tips": tips,
         "statuss": statuss,
-        "vertejums": vertejums
+        "vertejums": vertejums,
+        "cena": round(random.uniform(3.99, 19.99), 2)
     })
 
     # Notīra ievades lauku un atiestata izvēlnes
@@ -92,9 +92,31 @@ def paradit_zinojumu(teksts):
     messagebox.showinfo("Lambda piemērs", teksts)
 
 
+def ko_ieteiksi():
+    """Nejauši izvēlas, ko skatīties vai spēlēt."""
+    if not piemera_dati:
+        messagebox.showwarning("Uzmanību", "Saraksts ir tukšs!")
+        return
+    izvele = random.choice(piemera_dati)
+    darbiba = "noskatīties" if izvele["tips"] == "Filma" else "uzspēlēt"
+    messagebox.showinfo("Ieteikums", f"Iesaku {darbiba}: {izvele['nosaukums']} ({izvele['tips']}) — {izvele['cena']}€")
+
+
+def paradit_statistiku():
+    """Atrod labāko filmu vai spēli pēc vērtējuma."""
+    if not piemera_dati:
+        messagebox.showwarning("Uzmanību", "Saraksts ir tukšs!")
+        return
+    labakais = max(piemera_dati, key=lambda ieraksts: ieraksts["vertejums"])
+    messagebox.showinfo(
+        "Statistika",
+        f"Labākais ieraksts pēc vērtējuma:\n{labakais['nosaukums']} ({labakais['tips']}) — {labakais['vertejums']}/10"
+    )
+
+
 # --- 3. GALVENĀ LOGA IESTATĪJUMI ---
 logs = tk.Tk()
-logs.title("Tkinter špikeris (interaktīvs paraugs)")
+logs.title("TKinter Filmas")
 logs.geometry("560x530")
 logs.configure(bg="#f0f4f8")      # Fona krāsa HEX formātā
 logs.resizable(False, False)      # Neļauj mainīt loga izmēru
@@ -103,9 +125,9 @@ logs.resizable(False, False)      # Neļauj mainīt loga izmēru
 # --- 4. VIRSRAKSTS (Label + pack) ---
 virsraksts = tk.Label(
     logs,
-    text="Tkinter elementu špikeris",
-    font=("Arial", 15, "bold"),
-    bg="#2b579a",
+    text="Tkinter Fillmas",
+    font=("Script", 30, "bold"),
+    bg="#9a2b4c",
     fg="white",
     pady=10
 )
@@ -162,8 +184,8 @@ filtra_keksis = tk.Checkbutton(
     logs,
     text="Rādīt tikai 'Plānots' (Checkbutton piemērs)",
     variable=filtra_var,
-    bg="#f0f4f8",
-    font=("Arial", 10),
+    bg="#f1f8f0",
+    font=("Ariel", 10),
     command=atjaunot_sarakstu  # Bez iekavām! Izsaucas katru reizi, kad ieķeksē
 )
 filtra_keksis.pack(pady=4)
@@ -175,7 +197,7 @@ saraksta_logs = tk.Listbox(
     width=62,
     height=9,
     font=("Courier New", 10),
-    selectbackground="#2b579a"
+    selectbackground="#9a2b2b"
 )
 saraksta_logs.pack(pady=6)
 
@@ -188,7 +210,7 @@ pogu_ramis.pack(pady=10)
 tk.Button(
     pogu_ramis,
     text="Pievienot",
-    bg="#2e7d32",
+    bg="#2e2f7d",
     fg="white",
     font=("Arial", 10, "bold"),
     width=12,
@@ -198,7 +220,7 @@ tk.Button(
 tk.Button(
     pogu_ramis,
     text="Dzēst izvēlēto",
-    bg="#c62828",
+    bg="#28c6c6",
     fg="white",
     font=("Arial", 10, "bold"),
     width=14,
@@ -209,12 +231,32 @@ tk.Button(
 tk.Button(
     pogu_ramis,
     text="Lambda poga",
-    bg="#1565c0",
+    bg="#15c023",
     fg="white",
     font=("Arial", 10, "bold"),
     width=13,
     command=lambda: paradit_zinojumu("Šis teksts tika nodots funkcijai ar lambda!")
 ).grid(row=0, column=2, padx=6)
+
+tk.Button(
+    pogu_ramis,
+    text="Ko ieteiksi spēlēt/skatīties",
+    bg="#e67e22",
+    fg="white",
+    font=("Arial", 10, "bold"),
+    width=26,
+    command=ko_ieteiksi
+).grid(row=1, column=0, columnspan=2, pady=6)
+
+tk.Button(
+    pogu_ramis,
+    text="Statistika",
+    bg="#8e44ad",
+    fg="white",
+    font=("Arial", 10, "bold"),
+    width=13,
+    command=paradit_statistiku
+).grid(row=1, column=2, padx=6, pady=6)
 
 
 # --- 9. SĀKUMA IELĀDE UN LOGA PALAIŠANA ---
