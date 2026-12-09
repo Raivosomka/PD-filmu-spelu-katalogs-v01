@@ -4,13 +4,13 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 
 ## Autors un variants
 - **Autors: Raivo Somka 11.B** 
-- **Izvēlētais variants: B - tkinter**
+- **Izvēlētais variants: B - tkinter** TODO 
+
 ## Plānotie uzlabojumi
 - TODO: pievieno savas 2–3 plānotās funkcijas.
     aprekinat_statistiku() -  Ar for ciklu saskaita vidējo vērtējumu un parāda labāko filmu/spēli
-    maksat_cena() - Ievadītu cenu, kādu būtu gatavs maksāt par filmu/spēli
     cena() - Izvadīs cenas par katru filmu
-
+    pievienot iespēju, ka kods izvēlas randomly ko tev ieteiks spēlēt vai skatīties
 
 ## Kā palaist?
 TODO: pievieno īsu lietotāja ceļvedi.
