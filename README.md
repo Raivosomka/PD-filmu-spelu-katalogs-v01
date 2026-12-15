@@ -9,10 +9,10 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 ## Plānotie uzlabojumi
 - TODO: pievieno savas 2–3 plānotās funkcijas.
     aprekinat_statistiku() -  Ar for ciklu saskaita vidējo vērtējumu un parāda labāko filmu/spēli
-    maksat_cena() - Ievadītu cenu, kādu būtu gatavs maksāt par filmu/spēli
     cena() - Izvadīs cenas par katru filmu
-
-
+    pievienot iespēju, ka kods izvēlas randomly ko tev ieteiks spēlēt vai skatīties
+    cena- iespēja ievadīt cenu filmām/spēlēm, ko lietotājs ievada
+    aprekinat statistiku un parādīt sliktāko filmu
 ## Kā palaist?
 TODO: pievieno īsu lietotāja ceļvedi.
 
