@@ -17,7 +17,7 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 TODO: pievieno īsu lietotāja ceļvedi.
 
 ## MI rīku izmantošana
-TODO: norādi, kam izmantoji MI rīkus projekta gaitā.
+Izmantoju "Gemini", lai smeltu idejas kodam un, lai tas paskidro ko dara katra koda daļa kuru nesapratu.
 
 ## Licence
 Izvēlējos MIT, jo to lieto VS Code, tā ir īsākā un populārkā licence un, lai to izmantotu, citiem ir jāsaglabā atsauces uz autoru.
