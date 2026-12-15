@@ -20,4 +20,4 @@ TODO: pievieno īsu lietotāja ceļvedi.
 TODO: norādi, kam izmantoji MI rīkus projekta gaitā.
 
 ## Licence
-Nav norādīta.
+Izvēlējos MIT, jo to lieto VS Code, tā ir īsākā un populārkā licence un, lai to izmantotu, citiem ir jāsaglabā atsauces uz autoru.
