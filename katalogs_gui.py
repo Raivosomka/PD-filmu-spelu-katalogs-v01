@@ -227,17 +227,6 @@ tk.Button(
     command=dzest_izveleto
 ).grid(row=0, column=1, padx=6)
 
-# Poga AR argumentu -> izmanto lambda!
-tk.Button(
-    pogu_ramis,
-    text="Lambda poga",
-    bg="#15c023",
-    fg="white",
-    font=("Arial", 10, "bold"),
-    width=13,
-    command=lambda: paradit_zinojumu("Šis teksts tika nodots funkcijai ar lambda!")
-).grid(row=0, column=2, padx=6)# padx atstarpe starp pogam
-
 tk.Button(
     pogu_ramis,
     text="Ko ieteiksi spēlēt/skatīties",
